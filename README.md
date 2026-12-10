@@ -2,7 +2,7 @@
 
 Live market prices and charts on Rokid AR glasses, using the official Exness Trader API. NASDAQ 100 (US100) and Dow Jones 30 (US30) by default; pick up to 8 markets from indices, commodities, forex, crypto and stocks.
 
-**[Download the app](https://github.com/KriyenKP/RokidMarketWatch/releases/latest)** · **[Setup page (sign in)](https://kriyenkp.github.io/market-watch-setup/)**
+**[Download the app](https://github.com/KriyenKP/RokidMarketWatch/releases/latest)** · **[Setup page (sign in)](https://kriyenkp.github.io/market-watch-setup/)** · **[Privacy](https://spiteful.dev/privacy/market-watch/)**
 
 <p>
   <img src="screenshots/01-nasdaq-5m.png" width="240" alt="NASDAQ 100, 5 minute chart">
@@ -29,7 +29,6 @@ Each user needs their own **read-only** Exness Trader API key.
 
 <p>
   <img src="screenshots/05-login.png" width="240" alt="Glasses login screen">
-  <img src="screenshots/06-setup-page-qr.png" width="240" alt="Phone setup page showing a QR code (example values)">
 </p>
 
 Fallback without the QR: the login screen also shows a short link to type into a phone on the same Wi-Fi.
@@ -44,9 +43,9 @@ Fallback without the QR: the login screen also shows a short link to type into a
 |---|---|---|
 | <img src="screenshots/03-options-menu.png" width="200" alt="Options menu"> | <img src="screenshots/08-picker-groups.png" width="200" alt="Market picker groups"> | <img src="screenshots/09-picker-commodities.png" width="200" alt="Commodities list with Gold chosen"> |
 
-| Glasses login | Phone setup page | Setup QR (example values) |
-|---|---|---|
-| <img src="screenshots/05-login.png" width="200" alt="Glasses login screen"> | <img src="screenshots/06-setup-page-form.png" width="200" alt="Phone setup page form"> | <img src="screenshots/06-setup-page-qr.png" width="200" alt="Phone setup page showing a QR code"> |
+| Glasses login | Phone setup page |
+|---|---|
+| <img src="screenshots/05-login.png" width="200" alt="Glasses login screen"> | <img src="screenshots/06-setup-page-form.png" width="200" alt="Phone setup page form"> |
 
 ## Building
 
