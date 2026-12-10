@@ -33,7 +33,9 @@ Open an [issue](https://github.com/KriyenKP/RokidMarketWatch/issues). For bugs, 
 
 - Keep it simple and dependency-light. The app uses plain Android views and Kotlin; please discuss before adding a library.
 - Test on real glasses when you change input handling. The temple touchpad sends a burst of keys per gesture (see the notes in `MainActivity.dispatchKeyEvent`), and long press is reserved for the system voice assistant.
-- The display is small and see-through: black is transparent, so favour bright text on black and keep the chart the priority.
+- The display is small and see-through: black is transparent, so favour bright text on black and keep the chart the priority. New screens should follow the market picker's style: one highlighted row, a position counter, and a one-line gesture hint at the bottom.
+
+  <img src="screenshots/03-options-menu.png" width="180" alt="Options menu with the Markets row"> <img src="screenshots/08-picker-groups.png" width="180" alt="Market picker groups"> <img src="screenshots/09-picker-commodities.png" width="180" alt="Commodities list with Gold chosen">
 - Respect the Exness API limits (2 candle requests per second, 15 requests per second overall).
 - Changes to `setup-page/index.html` must keep it self-contained: no external scripts, and no network requests other than its own images from the same site. Credentials must only ever leave the phone through the QR code.
 - Add a line under **Unreleased** in [CHANGELOG.md](CHANGELOG.md) for user-visible changes.
