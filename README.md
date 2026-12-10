@@ -1,6 +1,6 @@
 # Market Watch for Rokid glasses
 
-Live NASDAQ 100 (US100) and Dow Jones 30 (US30) prices and charts on Rokid AR glasses, using the official Exness Trader API.
+Live market prices and charts on Rokid AR glasses, using the official Exness Trader API. NASDAQ 100 (US100) and Dow Jones 30 (US30) by default; pick up to 8 markets from indices, commodities, forex, crypto and stocks.
 
 **[Download the app](https://github.com/KriyenKP/RokidMarketWatch/releases/latest)** · **[Setup page (sign in)](https://kriyenkp.github.io/market-watch-setup/)**
 
@@ -12,6 +12,7 @@ Live NASDAQ 100 (US100) and Dow Jones 30 (US30) prices and charts on Rokid AR gl
 
 - Live BUY / SELL from the Exness tick stream (about twice a second), with the real spread.
 - Charts for 1m, 5m, 15m, 30m, 1h and 4h.
+- Choose your markets on the glasses: Options › Markets.
 - Controls built for the temple touchpad: swipe to switch index, tap for options, double tap to close or exit.
 
 ## Download

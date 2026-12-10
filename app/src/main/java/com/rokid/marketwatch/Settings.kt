@@ -33,17 +33,21 @@ data class Settings(
     val timeframe: Timeframe = Timeframe.M5,
     val fit: ScreenFit = ScreenFit.P80,
     val position: Position = Position.TOP,
+    /** Exness symbols shown as tabs, in order. */
+    val markets: List<String> = Markets.DEFAULT,
 )
 
 /** Rows of the options menu. */
 enum class MenuRow(val title: String) {
     TIMEFRAME("Timeframe"),
+    MARKETS("Markets"),
     HEIGHT("Screen height"),
     POSITION("Position"),
     ACCOUNT("Account");
 
     fun value(s: Settings) = when (this) {
         TIMEFRAME -> s.timeframe.label
+        MARKETS -> "${s.markets.size} chosen"
         HEIGHT -> s.fit.label
         POSITION -> s.position.label
         ACCOUNT -> "Log out"
@@ -52,6 +56,7 @@ enum class MenuRow(val title: String) {
     /** The settings with this row's value advanced by one (wrapping). */
     fun next(s: Settings) = when (this) {
         TIMEFRAME -> s.copy(timeframe = s.timeframe.cycle())
+        MARKETS -> s // handled by the activity (opens the market picker)
         HEIGHT -> s.copy(fit = s.fit.cycle())
         POSITION -> s.copy(position = s.position.cycle())
         ACCOUNT -> s // handled by the activity (logs out)

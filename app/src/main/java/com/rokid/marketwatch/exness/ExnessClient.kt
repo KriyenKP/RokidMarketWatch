@@ -60,6 +60,12 @@ class ExnessClient(val creds: Credentials, knownAccessPoint: String? = null) {
         json.getString("access_point").removeSuffix("/").also { accessPoint = it }
     }
 
+    /** Names of every instrument this account can trade (e.g. USTEC, EURUSD, AAPL). */
+    fun instruments(): List<String> {
+        val arr = JSONObject(get(accessPoint(), "/v1/configuration/accounts/${creds.accountId}/instruments")).getJSONArray("instruments")
+        return (0 until arr.length()).map { arr.getString(it) }
+    }
+
     /** The latest [count] bars of [timeframe] (an Exness code such as M1, M5, H4, D1), oldest first. */
     fun candles(instrument: String, timeframe: String, count: Int): List<Bar> {
         // A negative count walks backwards from `from`, giving the most recent bars.

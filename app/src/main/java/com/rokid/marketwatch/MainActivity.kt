@@ -205,13 +205,18 @@ class MainActivity : Activity() {
         client = c
         // Remember the account's access point so the next launch skips the discovery round trip.
         io.execute { runCatching { c.accessPoint() }.onSuccess { ap -> getPreferences(MODE_PRIVATE).edit().putString(apKey, ap).apply() } }
+        restartTicks(c)
+        main.removeCallbacks(refreshTick)
+        main.post(refreshTick)
+    }
+
+    /** (Re)subscribes the live feed to the chosen markets. */
+    private fun restartTicks(c: ExnessClient) {
         ticks?.stop()
-        ticks = TickStream(c, INSTRUMENTS.map { it.symbol },
+        ticks = TickStream(c, settings.markets,
             onTick = { t -> main.post { onTick(t) } },
             onState = { connected, error -> main.post { if (client === c) onStreamState(connected, error) } },
         ).also { it.start() }
-        main.removeCallbacks(refreshTick)
-        main.post(refreshTick)
     }
 
     private fun onTick(t: Tick) {
@@ -220,8 +225,8 @@ class MainActivity : Activity() {
             val k = "${t.instrument}|${tf.name}"
             cache[k]?.let { cache[k] = it.withTick(t) }
         }
-        if (t.instrument == INSTRUMENTS[selected].symbol) {
-            cache[key(INSTRUMENTS[selected], settings.timeframe)]?.let { view.snapshot = it }
+        if (t.instrument == current().symbol) {
+            cache[key(current(), settings.timeframe)]?.let { view.snapshot = it }
         }
     }
 
@@ -246,8 +251,12 @@ class MainActivity : Activity() {
         inFlight = true
         view.loading = true
         val tf = settings.timeframe
-        val order = INSTRUMENTS.indices.sortedBy { if (it == selected) 0 else 1 }.map { INSTRUMENTS[it] }
+        val all = markets()
+        val order = all.indices.sortedBy { if (it == selected) 0 else 1 }.map { all[it] }
+        val wanted = settings.markets
         val needPrev = SystemClock.uptimeMillis() - prevCloseAt > PREV_CLOSE_MS || prevCloseAt == 0L
+        // Daily closes: all markets every few minutes, otherwise just newly added ones.
+        val prevOrder = if (needPrev) order else order.filter { it.symbol !in prevClose }
         io.execute {
             // Chart bars first (selected instrument first), then the daily closes for the change figure.
             // Requests are spaced to respect the candles limit of 2 per second.
@@ -258,7 +267,7 @@ class MainActivity : Activity() {
                 val bars = runCatching { c.candles(inst.symbol, tf.code, CHART_BARS) }
                 main.post { onBars(c, inst, tf, bars) }
             }
-            if (needPrev) for (inst in order) {
+            for (inst in prevOrder) {
                 gap()
                 runCatching { c.candles(inst.symbol, "D1", 2) }.onSuccess { d ->
                     if (d.size >= 2) main.post { onPrevClose(inst, d[d.size - 2].close) }
@@ -268,7 +277,8 @@ class MainActivity : Activity() {
                 if (needPrev) prevCloseAt = SystemClock.uptimeMillis()
                 inFlight = false
                 view.loading = false
-                if (client === c && tf != settings.timeframe) refresh() // timeframe changed meanwhile
+                // timeframe or markets changed meanwhile
+                if (client === c && (tf != settings.timeframe || wanted != settings.markets)) refresh()
             }
         }
     }
@@ -279,12 +289,12 @@ class MainActivity : Activity() {
             val k = key(inst, tf)
             cache[k]?.let { cache[k] = it.copy(previousClose = close) }
         }
-        cache[key(INSTRUMENTS[selected], settings.timeframe)]?.let { view.snapshot = it }
+        cache[key(current(), settings.timeframe)]?.let { view.snapshot = it }
     }
 
     private fun onBars(c: ExnessClient, inst: Instrument, tf: Timeframe, result: Result<List<com.rokid.marketwatch.exness.Bar>>) {
         if (client !== c) return
-        val current = inst == INSTRUMENTS[selected] && tf == settings.timeframe
+        val current = inst == current() && tf == settings.timeframe
         result.onSuccess { bars ->
             Log.d(TAG, "bars ${inst.symbol} ${tf.code}: ${bars.size}")
             val snap = Snapshot.from(inst, tf, bars, lastTick[inst.symbol], prevClose[inst.symbol] ?: cache[key(inst, tf)]?.previousClose ?: Double.NaN)
@@ -323,6 +333,10 @@ class MainActivity : Activity() {
         val down = event.action == KeyEvent.ACTION_DOWN
         if (down) Log.d(TAG, "key ${KeyEvent.keyCodeToString(keyCode)} repeat=${event.repeatCount}")
 
+        if (keyCode == KeyEvent.KEYCODE_BACK && picker != null) {
+            if (!down) pickerBack()
+            return true
+        }
         if (keyCode == KeyEvent.KEYCODE_BACK && view.menuRow != null) {
             if (!down) closeMenu()
             return true
@@ -345,7 +359,11 @@ class MainActivity : Activity() {
     }
 
     private fun navigate(delta: Int) {
-        if (view.menuRow != null) moveMenu(delta) else switchBy(delta)
+        when {
+            picker != null -> pickerMove(delta)
+            view.menuRow != null -> moveMenu(delta)
+            else -> switchBy(delta)
+        }
     }
 
     /** True for the first key of a gesture; later keys within the window are its release. */
@@ -358,9 +376,11 @@ class MainActivity : Activity() {
     }
 
     private fun onTap() {
+        if (picker != null) { pickerTap(); return }
         val row = view.menuRow
         when (row) {
             null -> view.menuRow = MenuRow.TIMEFRAME
+            MenuRow.MARKETS -> openPicker()
             MenuRow.ACCOUNT -> logout()
             else -> applySettings(row.next(settings))
         }
@@ -382,19 +402,149 @@ class MainActivity : Activity() {
         settings = new
         view.settings = new
         if (tfChanged) {
-            view.snapshot = cache[key(INSTRUMENTS[selected], new.timeframe)]
+            view.snapshot = cache[key(current(), new.timeframe)]
             refresh()
         }
     }
 
     private fun switchBy(delta: Int) {
-        selected = (selected + delta).mod(INSTRUMENTS.size)
+        selected = (selected + delta).mod(settings.markets.size)
         view.selected = selected
-        view.snapshot = cache[key(INSTRUMENTS[selected], settings.timeframe)] // prefetched, so usually instant
+        view.snapshot = cache[key(current(), settings.timeframe)] // prefetched, so usually instant
         view.status = if (isOnline()) null else OFFLINE_MSG
     }
 
+    // ---- Market picker (Options › Markets) ----
+
+    /** Picker state: the markets being chosen, which list is open, and the cursor. */
+    private class Picker(
+        val chosen: MutableList<String>,
+        var group: MarketGroup? = null,   // a group's list is open
+        var mine: Boolean = false,        // "My markets" is open
+        var cursor: Int = 0,
+        var topCursor: Int = 0,
+        var message: String? = null,
+    )
+
+    private var picker: Picker? = null
+    /** Every instrument on the account, loaded once (cached in prefs). */
+    private var allMarkets: List<String>? = null
+
+    private fun openPicker() {
+        picker = Picker(settings.markets.toMutableList())
+        if (allMarkets == null) {
+            allMarkets = getPreferences(MODE_PRIVATE).getString(KEY_ALL_MARKETS, null)?.split(',')?.filter { it.isNotBlank() }
+        }
+        val c = client
+        if (allMarkets == null && c != null) {
+            io.execute {
+                val result = runCatching { c.instruments().filter(Markets::listable) }
+                main.post {
+                    result.onSuccess {
+                        allMarkets = it
+                        getPreferences(MODE_PRIVATE).edit().putString(KEY_ALL_MARKETS, it.joinToString(",")).apply()
+                    }.onFailure { picker?.message = "Could not load markets: ${it.message}" }
+                    renderPicker()
+                }
+            }
+        }
+        renderPicker()
+    }
+
+    private fun pickerItems(p: Picker): List<String> = when {
+        p.mine -> p.chosen
+        p.group != null -> allMarkets.orEmpty().filter { Markets.group(it) == p.group }.sortedBy { Markets.label(it) }
+        else -> emptyList()
+    }
+
+    private fun pickerRowCount(p: Picker) = if (p.mine || p.group != null) pickerItems(p).size else 1 + MarketGroup.entries.size
+
+    private fun pickerMove(delta: Int) {
+        val p = picker ?: return
+        val n = pickerRowCount(p)
+        if (n > 0) p.cursor = (p.cursor + delta).mod(n)
+        p.message = null
+        renderPicker()
+    }
+
+    private fun pickerTap() {
+        val p = picker ?: return
+        p.message = null
+        if (!p.mine && p.group == null) {
+            p.topCursor = p.cursor
+            if (p.cursor == 0) p.mine = true
+            else if (allMarkets != null) p.group = MarketGroup.entries[p.cursor - 1]
+            else p.message = "Still loading markets…"
+            if (p.mine || p.group != null) p.cursor = 0
+        } else {
+            val sym = pickerItems(p).getOrNull(p.cursor) ?: return
+            when {
+                sym in p.chosen && p.chosen.size == 1 -> p.message = "Keep at least one market"
+                sym in p.chosen -> {
+                    p.chosen.remove(sym)
+                    if (p.mine) p.cursor = p.cursor.coerceAtMost(p.chosen.size - 1)
+                }
+                p.chosen.size >= Markets.MAX -> p.message = "Up to ${Markets.MAX} markets: remove one first"
+                else -> p.chosen.add(sym)
+            }
+        }
+        renderPicker()
+    }
+
+    /** Double tap: back to the group list, or close the picker and apply the choice. */
+    private fun pickerBack() {
+        val p = picker ?: return
+        if (p.mine || p.group != null) {
+            p.mine = false; p.group = null; p.cursor = p.topCursor; p.message = null
+            renderPicker()
+            return
+        }
+        picker = null
+        view.picker = null
+        if (p.chosen != settings.markets) applyMarkets(p.chosen.toList())
+    }
+
+    private fun applyMarkets(markets: List<String>) {
+        val keep = current().symbol
+        settings = settings.copy(markets = markets)
+        view.settings = settings
+        selected = markets.indexOf(keep).takeIf { it >= 0 } ?: 0
+        view.selected = selected
+        view.snapshot = cache[key(current(), settings.timeframe)]
+        savePrefs()
+        client?.let { restartTicks(it); refresh() }
+    }
+
+    private fun renderPicker() {
+        val p = picker ?: return
+        val all = allMarkets
+        view.picker = when {
+            p.mine -> PickerInfo("MY MARKETS", p.chosen.map { PickerRow(Markets.label(it), "✓", on = true) },
+                p.cursor, "Swipe: move · Tap: remove · 2×Tap: back", p.message)
+            p.group != null -> {
+                val g = p.group!!
+                val items = pickerItems(p)
+                PickerInfo(g.title.uppercase(), items.map { val on = it in p.chosen; PickerRow(Markets.label(it), if (on) "✓" else "", on) },
+                    p.cursor, "Swipe: move · Tap: add/remove · 2×Tap: back",
+                    p.message ?: if (items.isEmpty()) "None on this account" else null)
+            }
+            else -> {
+                val rows = listOf(PickerRow("My markets", "${p.chosen.size} ›", on = true)) +
+                    MarketGroup.entries.map { g ->
+                        val inGroup = all?.count { Markets.group(it) == g }
+                        val picked = p.chosen.count { Markets.group(it) == g }
+                        PickerRow(g.title, if (inGroup == null) "…" else "$inGroup ›", on = picked > 0)
+                    }
+                PickerInfo("MARKETS", rows, p.cursor, "Swipe: move · Tap: open · 2×Tap: done",
+                    p.message ?: if (all == null) "Loading markets…" else null)
+            }
+        }
+    }
+
     // ---- Helpers ----
+
+    private fun markets() = settings.markets.map(Markets::instrument)
+    private fun current() = markets()[selected.coerceIn(settings.markets.indices)]
 
     private fun key(inst: Instrument, tf: Timeframe) = "${inst.symbol}|${tf.name}"
 
@@ -413,13 +563,16 @@ class MainActivity : Activity() {
             val arr = org.json.JSONArray(text)
             for (i in 0 until arr.length()) Snapshot.fromJson(arr.getJSONObject(i))?.let { cache[key(it.instrument, it.timeframe)] = it }
         }
-        cache[key(INSTRUMENTS[selected], settings.timeframe)]?.let { view.snapshot = it }
+        cache[key(current(), settings.timeframe)]?.let { view.snapshot = it }
     }
 
     private fun loadPrefs() {
         val p = getPreferences(MODE_PRIVATE)
-        selected = p.getInt(KEY_SELECTED, 0).coerceIn(INSTRUMENTS.indices)
+        val markets = p.getString("markets", null)?.split(',')?.filter { it.isNotBlank() }?.takeIf { it.isNotEmpty() }
+            ?: Markets.DEFAULT
+        selected = p.getInt(KEY_SELECTED, 0).coerceIn(markets.indices)
         settings = Settings(
+            markets = markets,
             timeframe = enumOr(p.getString("timeframe", null), Timeframe.M5),
             fit = enumOr(p.getString("fit", null), ScreenFit.P80),
             position = enumOr(p.getString("position", null), Position.TOP),
@@ -432,6 +585,7 @@ class MainActivity : Activity() {
             .putString("timeframe", settings.timeframe.name)
             .putString("fit", settings.fit.name)
             .putString("position", settings.position.name)
+            .putString("markets", settings.markets.joinToString(","))
             .apply()
     }
 
@@ -448,6 +602,7 @@ class MainActivity : Activity() {
         private const val TAG = "MarketWatch"
         private const val KEY_SELECTED = "selected"
         private const val SNAPSHOTS = "snapshots"
+        private const val KEY_ALL_MARKETS = "all_markets"
         private const val REQ_CAMERA = 1
         private const val OFFLINE_MSG = "No internet – connect glasses to Wi-Fi"
         /** Chart bars reload; live prices come from the tick stream in between. */

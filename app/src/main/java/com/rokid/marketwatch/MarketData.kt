@@ -6,11 +6,6 @@ import com.rokid.marketwatch.exness.Tick
 /** An instrument the app can display; [symbol] is the Exness instrument name. */
 data class Instrument(val code: String, val name: String, val symbol: String)
 
-val INSTRUMENTS = listOf(
-    Instrument(code = "US100", name = "NASDAQ 100", symbol = "USTEC"),
-    Instrument(code = "US30", name = "DOW JONES 30", symbol = "US30"),
-)
-
 /**
  * What the screen shows for one instrument and timeframe: live bid/ask from the tick stream,
  * bid-close bars for the chart, and yesterday's close for the day change (NaN until known).
@@ -33,6 +28,12 @@ data class Snapshot(
     val change get() = if (hasDayChange) bid - previousClose else 0.0
     val changePct get() = if (hasDayChange && previousClose != 0.0) change / previousClose * 100 else 0.0
 
+    /** Decimal places this market is quoted in (e.g. 5 for EUR/USD, 2 for indices), read from its prices. */
+    val digits: Int by lazy {
+        val sample = listOf(bid, ask) + closes.takeLast(20).toList()
+        sample.filter { it.isFinite() }.maxOfOrNull { decimals(it) }?.coerceIn(2, 5) ?: 2
+    }
+
     /** Applies a live tick: new bid/ask, and the newest bar's close follows the bid. */
     fun withTick(t: Tick): Snapshot {
         val c = closes.copyOf()
@@ -47,6 +48,15 @@ data class Snapshot(
         .put("times", org.json.JSONArray(times.toList())).put("closes", org.json.JSONArray(closes.toList()))
 
     companion object {
+        /** Fewest decimals that represent [v], ignoring floating-point noise (3777.2150000001 -> 3). */
+        private fun decimals(v: Double): Int {
+            for (d in 0..5) {
+                val s = v * Math.pow(10.0, d.toDouble())
+                if (kotlin.math.abs(s - Math.rint(s)) < 1e-6 * maxOf(1.0, kotlin.math.abs(s)) * 1e-3) return d
+            }
+            return 5
+        }
+
         fun from(inst: Instrument, tf: Timeframe, bars: List<Bar>, tick: Tick?, previousClose: Double): Snapshot {
             val lastClose = bars.lastOrNull()?.close ?: Double.NaN
             val base = Snapshot(
@@ -61,7 +71,7 @@ data class Snapshot(
 
         /** Restores a snapshot saved by [toJson]; null if it no longer matches an instrument or timeframe. */
         fun fromJson(o: org.json.JSONObject): Snapshot? = runCatching {
-            val inst = INSTRUMENTS.first { it.symbol == o.getString("symbol") }
+            val inst = Markets.instrument(o.getString("symbol"))
             val t = o.getJSONArray("times"); val c = o.getJSONArray("closes")
             Snapshot(inst, Timeframe.valueOf(o.getString("tf")), o.getDouble("bid"), o.getDouble("ask"),
                 o.optDouble("prev", Double.NaN), LongArray(t.length()) { t.getLong(it) },
