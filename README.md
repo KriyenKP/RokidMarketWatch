@@ -31,6 +31,16 @@ Each user needs their own **read-only** Exness Trader API key.
 
 Fallback without the QR: the login screen also shows a short link to type into a phone on the same Wi-Fi.
 
+## Screenshots
+
+| NASDAQ 100 · 5m | US30 · 5m | US30 · 4h |
+|---|---|---|
+| <img src="screenshots/01-nasdaq-5m.png" width="240" alt="NASDAQ 100, 5 minute chart"> | <img src="screenshots/02-us30-5m.png" width="240" alt="US30, 5 minute chart"> | <img src="screenshots/04-us30-4h.png" width="240" alt="US30, 4 hour chart"> |
+
+| Options menu | Glasses login | Phone setup page | Setup QR (example values) |
+|---|---|---|---|
+| <img src="screenshots/03-options-menu.png" width="200" alt="Options menu"> | <img src="screenshots/05-login.png" width="200" alt="Glasses login screen"> | <img src="screenshots/06-setup-page-form.png" width="200" alt="Phone setup page form"> | <img src="screenshots/06-setup-page-qr.png" width="200" alt="Phone setup page showing a QR code"> |
+
 ## Building
 
 JDK 17 and the Android SDK are required.
