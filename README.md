@@ -12,6 +12,10 @@ Live NASDAQ 100 (US100) and Dow Jones 30 (US30) prices and charts on Rokid AR gl
 - Charts for 1m, 5m, 15m, 30m, 1h and 4h.
 - Controls built for the temple touchpad: swipe to switch index, tap for options, double tap to close or exit.
 
+## Download
+
+Get the latest app from [Releases](https://github.com/KriyenKP/RokidMarketWatch/releases/latest) ([v1.0 APK](https://github.com/KriyenKP/RokidMarketWatch/releases/download/v1.0/MarketWatch-1.0.apk)) and install it with `adb install MarketWatch-1.0.apk`.
+
 ## Signing in
 
 Each user needs their own **read-only** Exness Trader API key.
