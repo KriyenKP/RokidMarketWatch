@@ -55,3 +55,7 @@ Optional local files (never commit them):
 - `keystore.properties` + `release.jks`: release signing (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`).
 
 Install on the glasses with `adb install app/build/outputs/apk/release/app-release.apk`.
+
+## License
+
+[MIT](LICENSE)
