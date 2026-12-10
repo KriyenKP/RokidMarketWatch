@@ -7,6 +7,10 @@ body:
       value: |
         **Never paste your Exness API key, secret or account number** here, in logs or in screenshots.
         For security problems, use the private [report form](https://github.com/KriyenKP/RokidMarketWatch/security/advisories/new) instead.
+
+        If the problem is in the market picker (Options › Markets), say which of these screens:
+
+        <img src="https://raw.githubusercontent.com/KriyenKP/RokidMarketWatch/main/screenshots/03-options-menu.png" width="140" alt="Options menu"> <img src="https://raw.githubusercontent.com/KriyenKP/RokidMarketWatch/main/screenshots/08-picker-groups.png" width="140" alt="Market picker groups"> <img src="https://raw.githubusercontent.com/KriyenKP/RokidMarketWatch/main/screenshots/09-picker-commodities.png" width="140" alt="Commodities list">
   - type: textarea
     id: what
     attributes:
@@ -21,6 +25,7 @@ body:
       options:
         - Prices / chart on the glasses
         - Touchpad controls / options menu
+        - Market picker (Options › Markets)
         - QR login (camera)
         - Wi-Fi link login
         - Setup page (phone)

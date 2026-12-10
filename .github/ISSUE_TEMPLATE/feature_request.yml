@@ -9,6 +9,12 @@ body:
       description: Describe the feature and the problem it solves.
     validations:
       required: true
+  - type: markdown
+    attributes:
+      value: |
+        For reference, this is how the market picker works on the glasses (Options › Markets): one highlighted row, swipe to move, tap to choose.
+
+        <img src="https://raw.githubusercontent.com/KriyenKP/RokidMarketWatch/main/screenshots/03-options-menu.png" width="160" alt="Options menu"> <img src="https://raw.githubusercontent.com/KriyenKP/RokidMarketWatch/main/screenshots/08-picker-groups.png" width="160" alt="Market picker groups"> <img src="https://raw.githubusercontent.com/KriyenKP/RokidMarketWatch/main/screenshots/09-picker-commodities.png" width="160" alt="Commodities list">
   - type: textarea
     id: glasses
     attributes:
