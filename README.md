@@ -6,8 +6,8 @@ Live market prices and charts on Rokid AR glasses, using the official Exness Tra
 
 <p>
   <img src="screenshots/01-nasdaq-5m.png" width="240" alt="NASDAQ 100, 5 minute chart">
-  <img src="screenshots/04-us30-4h.png" width="240" alt="US30, 4 hour chart">
-  <img src="screenshots/03-options-menu.png" width="240" alt="Options menu">
+  <img src="screenshots/02-gold-5m.png" width="240" alt="Gold, 5 minute chart">
+  <img src="screenshots/08-picker-groups.png" width="240" alt="Market picker">
 </p>
 
 - Live BUY / SELL from the Exness tick stream (about twice a second), with the real spread.
@@ -36,13 +36,17 @@ Fallback without the QR: the login screen also shows a short link to type into a
 
 ## Screenshots
 
-| NASDAQ 100 · 5m | US30 · 5m | US30 · 4h |
-|---|---|---|
-| <img src="screenshots/01-nasdaq-5m.png" width="240" alt="NASDAQ 100, 5 minute chart"> | <img src="screenshots/02-us30-5m.png" width="240" alt="US30, 5 minute chart"> | <img src="screenshots/04-us30-4h.png" width="240" alt="US30, 4 hour chart"> |
-
-| Options menu | Glasses login | Phone setup page | Setup QR (example values) |
+| NASDAQ 100 · 5m | Gold · 5m | EUR/USD · 5m | Bitcoin · 4h |
 |---|---|---|---|
-| <img src="screenshots/03-options-menu.png" width="200" alt="Options menu"> | <img src="screenshots/05-login.png" width="200" alt="Glasses login screen"> | <img src="screenshots/06-setup-page-form.png" width="200" alt="Phone setup page form"> | <img src="screenshots/06-setup-page-qr.png" width="200" alt="Phone setup page showing a QR code"> |
+| <img src="screenshots/01-nasdaq-5m.png" width="200" alt="NASDAQ 100, 5 minute chart"> | <img src="screenshots/02-gold-5m.png" width="200" alt="Gold, 5 minute chart"> | <img src="screenshots/07-eurusd-5m.png" width="200" alt="EUR/USD, 5 minute chart"> | <img src="screenshots/04-bitcoin-4h.png" width="200" alt="Bitcoin, 4 hour chart"> |
+
+| Options menu | Market picker | Picking commodities |
+|---|---|---|
+| <img src="screenshots/03-options-menu.png" width="200" alt="Options menu"> | <img src="screenshots/08-picker-groups.png" width="200" alt="Market picker groups"> | <img src="screenshots/09-picker-commodities.png" width="200" alt="Commodities list with Gold chosen"> |
+
+| Glasses login | Phone setup page | Setup QR (example values) |
+|---|---|---|
+| <img src="screenshots/05-login.png" width="200" alt="Glasses login screen"> | <img src="screenshots/06-setup-page-form.png" width="200" alt="Phone setup page form"> | <img src="screenshots/06-setup-page-qr.png" width="200" alt="Phone setup page showing a QR code"> |
 
 ## Building
 
