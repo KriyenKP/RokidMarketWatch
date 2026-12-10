@@ -11,6 +11,8 @@ All notable changes to Market Watch are listed here. The format follows [Keep a 
 
 ### Added
 - Choose your own markets: Options › Markets lists every Exness instrument on your account, grouped into indices, commodities, forex, crypto and stocks. Pick up to 8; swipe between them on the main screen.
+
+  <img src="screenshots/03-options-menu.png" width="180" alt="Options menu with the Markets row"> <img src="screenshots/08-picker-groups.png" width="180" alt="Market picker groups"> <img src="screenshots/09-picker-commodities.png" width="180" alt="Commodities list with Gold chosen">
 - Prices show each market's own decimals (e.g. 5 for EUR/USD, 3 for gold).
 - Setup page links to this repository.
 
