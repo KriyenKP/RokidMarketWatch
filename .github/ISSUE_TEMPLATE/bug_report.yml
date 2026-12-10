@@ -1,0 +1,47 @@
+name: Bug report
+description: Something on the glasses or the setup page isn't working
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Never paste your Exness API key, secret or account number** here, in logs or in screenshots.
+        For security problems, use the private [report form](https://github.com/KriyenKP/RokidMarketWatch/security/advisories/new) instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where?
+      options:
+        - Prices / chart on the glasses
+        - Touchpad controls / options menu
+        - QR login (camera)
+        - Wi-Fi link login
+        - Setup page (phone)
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: App version
+      placeholder: "1.0"
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Glasses model and phone/browser (if relevant)
+      placeholder: "Rokid RG-glasses; Pixel 8 / Chrome"
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: "Optional: output of `adb logcat -s MarketWatch TickStream QrScanner SetupServer`. Check it contains no keys."
+      render: text

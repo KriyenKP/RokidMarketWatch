@@ -1,0 +1,16 @@
+name: Feature request
+description: Suggest an idea for Market Watch
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like?
+      description: Describe the feature and the problem it solves.
+    validations:
+      required: true
+  - type: textarea
+    id: glasses
+    attributes:
+      label: How would it work on the glasses?
+      description: "Input is limited to the temple touchpad: swipe, tap and double tap (long press is the system voice assistant)."
