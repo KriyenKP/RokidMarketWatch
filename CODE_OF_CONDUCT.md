@@ -126,3 +126,9 @@ enforcement ladder](https://github.com/mozilla/diversity).
 For answers to common questions about this code of conduct, see the FAQ at
 https://www.contributor-covenant.org/faq. Translations are available at
 https://www.contributor-covenant.org/translations.
+
+## About this project
+
+This Code of Conduct applies to everyone working on [Market Watch](README.md), the live market app for Rokid glasses. For example, the market picker:
+
+<img src="screenshots/03-options-menu.png" width="180" alt="Options menu with the Markets row"> <img src="screenshots/08-picker-groups.png" width="180" alt="Market picker groups"> <img src="screenshots/09-picker-commodities.png" width="180" alt="Commodities list with Gold chosen">
