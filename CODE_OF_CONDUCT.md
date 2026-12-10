@@ -59,7 +59,7 @@ representative at an online or offline event.
 ## Enforcement
 
 Instances of abusive, harassing, or otherwise unacceptable behavior may be
-reported to the community leaders responsible for enforcement at
+reported to the community leaders responsible for enforcement
 privately through the repository's [private report form](https://github.com/KriyenKP/RokidMarketWatch/security/advisories/new) (Security tab → Report a vulnerability; only the maintainer can see it).
 All complaints will be reviewed and investigated promptly and fairly.
 
