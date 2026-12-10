@@ -24,8 +24,8 @@ android {
         applicationId = "com.rokid.marketwatch"
         minSdk = 28
         targetSdk = 32
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
     }
 
     signingConfigs {

@@ -17,7 +17,7 @@ Live market prices and charts on Rokid AR glasses, using the official Exness Tra
 
 ## Download
 
-Get the latest app from [Releases](https://github.com/KriyenKP/RokidMarketWatch/releases/latest) ([v1.0 APK](https://github.com/KriyenKP/RokidMarketWatch/releases/download/v1.0/MarketWatch-1.0.apk)) and install it with `adb install MarketWatch-1.0.apk`.
+Get the latest app from [Releases](https://github.com/KriyenKP/RokidMarketWatch/releases/latest) ([v1.1 APK](https://github.com/KriyenKP/RokidMarketWatch/releases/download/v1.1/MarketWatch-1.1.apk)) and install it with `adb install -r MarketWatch-1.1.apk`.
 
 ## Signing in
 

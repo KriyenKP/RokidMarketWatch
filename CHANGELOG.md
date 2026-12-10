@@ -4,6 +4,8 @@ All notable changes to Market Watch are listed here. The format follows [Keep a 
 
 ## [Unreleased]
 
+## [1.1] - 2026-12-10
+
 ### Added
 - Choose your own markets: Options › Markets lists every Exness instrument on your account, grouped into indices, commodities, forex, crypto and stocks. Pick up to 8; swipe between them on the main screen.
 - Prices show each market's own decimals (e.g. 5 for EUR/USD, 3 for gold).
@@ -25,5 +27,6 @@ First release for Rokid glasses (Android 12).
 - Fallback login: a short link to type into a phone on the same Wi-Fi.
 - Last charts are shown instantly at launch while fresh data loads.
 
-[Unreleased]: https://github.com/KriyenKP/RokidMarketWatch/compare/v1.0...HEAD
+[Unreleased]: https://github.com/KriyenKP/RokidMarketWatch/compare/v1.1...HEAD
+[1.1]: https://github.com/KriyenKP/RokidMarketWatch/compare/v1.0...v1.1
 [1.0]: https://github.com/KriyenKP/RokidMarketWatch/releases/tag/v1.0
