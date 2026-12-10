@@ -35,7 +35,7 @@ Open an [issue](https://github.com/KriyenKP/RokidMarketWatch/issues). For bugs, 
 - Test on real glasses when you change input handling. The temple touchpad sends a burst of keys per gesture (see the notes in `MainActivity.dispatchKeyEvent`), and long press is reserved for the system voice assistant.
 - The display is small and see-through: black is transparent, so favour bright text on black and keep the chart the priority.
 - Respect the Exness API limits (2 candle requests per second, 15 requests per second overall).
-- Changes to `setup-page/index.html` must keep it self-contained: no external scripts and no network requests. Credentials must only ever leave the phone through the QR code.
+- Changes to `setup-page/index.html` must keep it self-contained: no external scripts, and no network requests other than its own images from the same site. Credentials must only ever leave the phone through the QR code.
 - Add a line under **Unreleased** in [CHANGELOG.md](CHANGELOG.md) for user-visible changes.
 
 ## Pull requests

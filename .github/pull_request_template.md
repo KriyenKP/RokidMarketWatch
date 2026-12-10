@@ -12,5 +12,5 @@
 - [ ] Tested on real glasses (required for input or layout changes)
 - [ ] No API keys, secrets, account numbers or signing files in the diff, logs or screenshots
 - [ ] No new library, or it was discussed in an issue first
-- [ ] Setup page (if changed) still makes no network requests
+- [ ] Setup page (if changed) still makes no network requests (other than its own images)
 - [ ] Added a line under **Unreleased** in `CHANGELOG.md` for user-visible changes

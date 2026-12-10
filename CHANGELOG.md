@@ -4,6 +4,9 @@ All notable changes to Market Watch are listed here. The format follows [Keep a 
 
 ## [Unreleased]
 
+### Added
+- Setup page shows screenshots of the app.
+
 ## [1.1] - 2026-12-10
 
 ### Added

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="dark">
 <title>Market Watch – connect glasses</title>
@@ -35,6 +35,12 @@
     background: var(--accent); color: #fff; font: 600 1rem system-ui, sans-serif; cursor: pointer;
   }
   button.secondary { background: var(--panel); border: 1px solid var(--line); color: var(--text); }
+  .shots { margin-top: 34px; }
+  .shots h2 { font-size: 1rem; margin: 0 0 4px; }
+  .strip { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+  .strip figure { flex: 0 0 62%; max-width: 240px; margin: 0; scroll-snap-align: start; }
+  .strip img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); background: #000; }
+  .strip figcaption { color: var(--muted); font-size: .8rem; margin-top: 4px; }
   #qrView { display: none; }
   #qrView.shown { display: block; }
   #qrBox { background: #fff; width: 100%; margin: 8px 0 16px; border-radius: 6px; overflow: hidden; }
@@ -70,6 +76,18 @@
     </details>
 
     <button type="button" id="showBtn">Show QR</button>
+
+    <div class="shots">
+      <h2>What you'll see on the glasses</h2>
+      <p class="note">Swipe between your markets, tap for options, and pick up to 8 markets under Options › Markets.</p>
+      <div class="strip">
+        <figure><img src="screenshots/01-nasdaq-5m.png" width="480" height="640" loading="lazy" alt="NASDAQ 100 live chart on the glasses"><figcaption>NASDAQ 100 · 5m</figcaption></figure>
+        <figure><img src="screenshots/02-gold-5m.png" width="480" height="640" loading="lazy" alt="Gold live chart"><figcaption>Gold · 5m</figcaption></figure>
+        <figure><img src="screenshots/07-eurusd-5m.png" width="480" height="640" loading="lazy" alt="EUR/USD live chart"><figcaption>EUR/USD · 5m</figcaption></figure>
+        <figure><img src="screenshots/04-bitcoin-4h.png" width="480" height="640" loading="lazy" alt="Bitcoin 4 hour chart"><figcaption>Bitcoin · 4h</figcaption></figure>
+        <figure><img src="screenshots/08-picker-groups.png" width="480" height="640" loading="lazy" alt="Market picker"><figcaption>Choosing markets</figcaption></figure>
+      </div>
+    </div>
   </section>
 
   <section id="qrView" aria-live="polite">
