@@ -2,6 +2,8 @@
 
 Live NASDAQ 100 (US100) and Dow Jones 30 (US30) prices and charts on Rokid AR glasses, using the official Exness Trader API.
 
+**[Download the app](https://github.com/KriyenKP/RokidMarketWatch/releases/latest)** · **[Setup page (sign in)](https://kriyenkp.github.io/market-watch-setup/)**
+
 <p>
   <img src="screenshots/01-nasdaq-5m.png" width="240" alt="NASDAQ 100, 5 minute chart">
   <img src="screenshots/04-us30-4h.png" width="240" alt="US30, 4 hour chart">
